@@ -134,9 +134,14 @@ public class ReservationService {
         Reservation reservation = reservationRepository
                 .findById(id)
                 .orElseThrow(()->new CustomException(ErrorCode.RESERVATION_NOT_FOUND));
-//        if (status == ReservationStatus.ALLOW) {
-//            reservationRepository.updateRefuse(reservation.startAt, reservation.endAt);
-//        }
+        List<Integer> periods = slotRepository.findPeriodsByReservation_Id(reservation.getId());
+        List<Integer> usePeriods = slotRepository.findPeriodsByStudent_Id(reservation.getUser().getId());
+
+        for (Integer period:periods){
+            if (usePeriods.contains(period)){
+                throw new CustomException(ErrorCode.NOT_ABLE_RESERVATION);
+            }
+        }
         reservation.setStatus(status);
     }
 

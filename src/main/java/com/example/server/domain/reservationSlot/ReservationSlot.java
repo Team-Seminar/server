@@ -16,13 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(
-        check = @CheckConstraint(name = "check_period", constraint = "period>=1 and period<=10"),
-        uniqueConstraints = {
-                @UniqueConstraint(
-                        name = "uk_reservation_slot_student_period",
-                        columnNames = {"student_id", "period"}
-                )
-        }
+        check = @CheckConstraint(name = "check_period", constraint = "period>=1 and period<=10")
 )
 public class ReservationSlot {
     @Builder.Default

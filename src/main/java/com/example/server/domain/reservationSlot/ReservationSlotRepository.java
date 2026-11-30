@@ -23,4 +23,13 @@ public interface ReservationSlotRepository extends JpaRepository<ReservationSlot
     //예약에 포함된 학생 반환
     @Query("SELECT DISTINCT r.student FROM ReservationSlot r WHERE r.reservation.id = :reservationId")
     List<Student> findDistinctStudentsByReservationId(@Param("reservationId") String reservationId);
+
+    //학생의 승인된 예약의 모든 교시 반환 (중복 제거)
+    @Query("""
+        SELECT DISTINCT rp.period
+        FROM ReservationSlot rp
+        WHERE rp.student.id = :studentId and rp.reservation.status in ('ALLOW', 'READY')
+    """)
+    List<Integer> findPeriodsByStudent_Id(String studentId);
+
 }
