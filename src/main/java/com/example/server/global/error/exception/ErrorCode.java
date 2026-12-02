@@ -33,6 +33,7 @@ public enum  ErrorCode {
     RESERVATION_NOT_ALLOW("승인되지 않은 사용", HttpStatus.CONFLICT),
     RESERVATION_NOT_TIME("사용 시간이 아님", HttpStatus.CONFLICT),
     RESERVATION_NOT_PASSWORD("비밀번호가 맞지 않음", HttpStatus.CONFLICT),
+    DOUBLE_RESERVATION("시간이 겹치는 승인된 예약이 있음", HttpStatus.CONFLICT),
 
     //auth 관련 에러
     OVERLAP_JOIN_STUDENT("학생 중복 회원가입 불가", HttpStatus.CONFLICT),

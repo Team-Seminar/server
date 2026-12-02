@@ -6,6 +6,7 @@ import com.example.server.domain.reservation.presentation.dto.ReservationUseDTO;
 import com.example.server.domain.classroom.Classroom;
 import com.example.server.domain.classroom.ClassroomRepository;
 import com.example.server.domain.reservationSlot.ReservationSlotRepository;
+import com.example.server.domain.user.UserRepository;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
 import com.example.server.domain.reservation.repository.ReservationRepository;
@@ -29,6 +30,7 @@ public class ReservationService {
     private final ClassroomRepository classroomRepository;
     private final ReservationSlotRepository slotRepository;
     private final TokenManager tokenManager;
+    private final UserRepository userRepository;
 
     private final Clock clock;
 
@@ -107,6 +109,7 @@ public class ReservationService {
                                 .orElseThrow(()->new CustomException(ErrorCode.CLASS_NOT_FOUND))
                 )
                 .password(randomCode)
+                .user(dto.student().getUser())
                 .build();
         //저장 및 랜덤으로 생성한 비밀번호과 예약id 반환
         reservationRepository.save(reservation);
@@ -139,7 +142,7 @@ public class ReservationService {
 
         for (Integer period:periods){
             if (usePeriods.contains(period)){
-                throw new CustomException(ErrorCode.NOT_ABLE_RESERVATION);
+                throw new CustomException(ErrorCode.DOUBLE_RESERVATION);
             }
         }
         reservation.setStatus(status);

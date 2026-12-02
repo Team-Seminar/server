@@ -28,7 +28,7 @@ public interface ReservationSlotRepository extends JpaRepository<ReservationSlot
     @Query("""
         SELECT DISTINCT rp.period
         FROM ReservationSlot rp
-        WHERE rp.student.id = :studentId and rp.reservation.status in ('ALLOW', 'READY')
+        WHERE rp.student.id = :studentId and rp.reservation.status in ('ALLOW', 'USE')
     """)
     List<Integer> findPeriodsByStudent_Id(String studentId);
 

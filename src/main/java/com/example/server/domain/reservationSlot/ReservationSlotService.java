@@ -34,8 +34,7 @@ public class ReservationSlotService {
                 .orElseThrow(()->new CustomException(ErrorCode.USER_NOT_FOUND));
 
         // REFUSE reservations continue to occupy slots until deleted, matching the unique key.
-        if (new HashSet<>(dto.period()).size() != dto.period().size()
-                || reservationSlotRepository.existsByStudentAndPeriodIn(student, dto.period())) {
+        if (new HashSet<>(dto.period()).size() != dto.period().size()) {
             throw new CustomException(ErrorCode.NOT_ABLE_RESERVATION);
         }
 

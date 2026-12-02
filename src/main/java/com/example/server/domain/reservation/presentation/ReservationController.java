@@ -59,13 +59,13 @@ public class ReservationController {
     //수정
     //예약 승인&거절 api
     @PreAuthorize("hasRole('TEACHER')")
-    @PatchMapping("/{classroomId}/{status}")
+    @PatchMapping("/{reservationId}/{status}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void UpdateStatus(
-            @PathVariable Long classroomId,
+            @PathVariable Long reservationId,
             @PathVariable ReservationStatus status
     ){
-        reservationService.reservationUpdate(classroomId, status);
+        reservationService.reservationUpdate(reservationId, status);
     }
 
     //임베디드 교실 이용으로 상태 변경을 위한 api

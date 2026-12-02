@@ -55,6 +55,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 // 토큰이 만료되었거나, 위조되었거나, 복호화 중 에러가 나면 이 감옥으로 떨어집니다.
                 // 아무런 처리를 하지 않으면 시큐리티 보관함이 비어있게 되므로, 자연스럽게 컨트롤러 입구에서 튕겨 나갑니다.
                 logger.error("JWT 토큰 검증 실패: " + e.getMessage());
+                throw e;
             }
         }
 

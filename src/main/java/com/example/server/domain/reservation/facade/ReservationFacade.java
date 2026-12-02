@@ -5,6 +5,7 @@ import com.example.server.domain.reservation.presentation.dto.ReservationCreateD
 import com.example.server.domain.reservation.facade.dto.BookingDTO;
 import com.example.server.domain.reservationSlot.ReservationSlotService;
 import com.example.server.domain.reservationSlot.presentation.dto.CreateSlotDTO;
+import com.example.server.domain.student.Student;
 import com.example.server.domain.student.StudentService;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
@@ -32,12 +33,13 @@ public class ReservationFacade {
         if(dto.periods()==null || dto.periods().isEmpty()){
             throw new CustomException(ErrorCode.IS_EMPTY_PERIOD);
         }
-
+        Student student = studentService.findUser(tokenManager.getSubject(token));
         //예약 생성 후 필요 값만 얻어서 활용
         Map<String,String> data = reservationService.reservationCreate(
                 ReservationCreateDTO.builder()
                         .classroomId(dto.classroomId())
                         .reason(dto.reason())
+                        .student(student)
                         .build()
         );
 
@@ -45,7 +47,7 @@ public class ReservationFacade {
         long reservationId = Long.parseLong(data.get("id"));
 
         //예약자의 학번을 추가
-        String userSchoolNumber = studentService.findUser(tokenManager.getSubject(token)).getSchoolNumber();
+        String userSchoolNumber = student.getSchoolNumber();
         if (!dto.schoolNumbers().contains(userSchoolNumber)) {
             dto.schoolNumbers().add(userSchoolNumber);
         }
