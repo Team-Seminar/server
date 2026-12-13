@@ -1,4 +1,4 @@
-package com.example.server.domain.healthy;
+package com.example.server.domain.healthy.service;
 
 import org.springframework.stereotype.Service;
 

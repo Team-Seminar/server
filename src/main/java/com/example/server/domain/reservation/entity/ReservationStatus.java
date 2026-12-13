@@ -1,4 +1,4 @@
-package com.example.server.domain.reservation;
+package com.example.server.domain.reservation.entity;
 
 public enum ReservationStatus {
     USE, //사용중

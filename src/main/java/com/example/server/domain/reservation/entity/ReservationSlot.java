@@ -1,7 +1,6 @@
-package com.example.server.domain.reservationSlot;
+package com.example.server.domain.reservation.entity;
 
-import com.example.server.domain.reservation.Reservation;
-import com.example.server.domain.student.Student;
+import com.example.server.domain.student.entity.Student;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

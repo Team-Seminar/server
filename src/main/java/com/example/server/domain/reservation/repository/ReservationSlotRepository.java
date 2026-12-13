@@ -1,6 +1,7 @@
-package com.example.server.domain.reservationSlot;
+package com.example.server.domain.reservation.repository;
 
-import com.example.server.domain.student.Student;
+import com.example.server.domain.reservation.entity.ReservationSlot;
+import com.example.server.domain.student.entity.Student;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

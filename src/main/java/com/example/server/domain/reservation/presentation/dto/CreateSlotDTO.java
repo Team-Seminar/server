@@ -1,4 +1,4 @@
-package com.example.server.domain.reservationSlot.presentation.dto;
+package com.example.server.domain.reservation.presentation.dto;
 
 import lombok.Builder;
 

@@ -1,5 +1,8 @@
-package com.example.server.domain.user;
+package com.example.server.domain.user.service;
 
+import com.example.server.domain.user.entity.User;
+import com.example.server.domain.user.entity.UserRole;
+import com.example.server.domain.user.repository.UserRepository;
 import com.example.server.global.common.dto.TokensDTO;
 import com.example.server.domain.user.presentation.dto.UserLoginDTO;
 import com.example.server.global.security.JWT.TokenManager;

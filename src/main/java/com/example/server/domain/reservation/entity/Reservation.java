@@ -1,7 +1,7 @@
-package com.example.server.domain.reservation;
+package com.example.server.domain.reservation.entity;
 
-import com.example.server.domain.classroom.Classroom;
-import com.example.server.domain.user.User;
+import com.example.server.domain.classroom.entity.Classroom;
+import com.example.server.domain.user.entity.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;

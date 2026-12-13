@@ -1,10 +1,12 @@
-package com.example.server.domain.reservationSlot;
+package com.example.server.domain.reservation.service;
 
-import com.example.server.domain.reservation.Reservation;
+import com.example.server.domain.reservation.entity.Reservation;
+import com.example.server.domain.reservation.entity.ReservationSlot;
 import com.example.server.domain.reservation.repository.ReservationRepository;
-import com.example.server.domain.reservationSlot.presentation.dto.CreateSlotDTO;
-import com.example.server.domain.student.Student;
-import com.example.server.domain.student.StudentRepository;
+import com.example.server.domain.reservation.presentation.dto.CreateSlotDTO;
+import com.example.server.domain.reservation.repository.ReservationSlotRepository;
+import com.example.server.domain.student.entity.Student;
+import com.example.server.domain.student.repository.StudentRepository;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;

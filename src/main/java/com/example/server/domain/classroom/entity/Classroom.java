@@ -1,4 +1,4 @@
-package com.example.server.domain.classroom;
+package com.example.server.domain.classroom.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

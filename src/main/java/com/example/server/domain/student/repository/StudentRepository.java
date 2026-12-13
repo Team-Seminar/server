@@ -1,5 +1,6 @@
-package com.example.server.domain.student;
+package com.example.server.domain.student.repository;
 
+import com.example.server.domain.student.entity.Student;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

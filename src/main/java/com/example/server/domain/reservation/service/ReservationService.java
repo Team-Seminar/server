@@ -1,12 +1,13 @@
-package com.example.server.domain.reservation;
+package com.example.server.domain.reservation.service;
 
+import com.example.server.domain.reservation.entity.Reservation;
+import com.example.server.domain.reservation.entity.ReservationStatus;
 import com.example.server.domain.reservation.presentation.dto.ReservationCreateDTO;
 import com.example.server.domain.reservation.presentation.dto.ReadReservationDTO;
 import com.example.server.domain.reservation.presentation.dto.ReservationUseDTO;
-import com.example.server.domain.classroom.Classroom;
-import com.example.server.domain.classroom.ClassroomRepository;
-import com.example.server.domain.reservationSlot.ReservationSlotRepository;
-import com.example.server.domain.user.UserRepository;
+import com.example.server.domain.classroom.entity.Classroom;
+import com.example.server.domain.classroom.repository.ClassroomRepository;
+import com.example.server.domain.reservation.repository.ReservationSlotRepository;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
 import com.example.server.domain.reservation.repository.ReservationRepository;

@@ -1,12 +1,11 @@
 package com.example.server.domain.reservation.repository;
 
-import com.example.server.domain.classroom.Classroom;
-import com.example.server.domain.reservation.Reservation;
+import com.example.server.domain.classroom.entity.Classroom;
+import com.example.server.domain.reservation.entity.Reservation;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
 

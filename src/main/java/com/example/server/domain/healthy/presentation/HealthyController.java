@@ -1,5 +1,6 @@
-package com.example.server.domain.healthy;
+package com.example.server.domain.healthy.presentation;
 
+import com.example.server.domain.healthy.service.HealthyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

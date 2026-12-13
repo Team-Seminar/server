@@ -1,7 +1,7 @@
 package com.example.server.domain.classroom.presentation;
 import com.example.server.global.common.dto.ResponseDTO;
-import com.example.server.domain.classroom.Classroom;
-import com.example.server.domain.classroom.ClassroomService;
+import com.example.server.domain.classroom.entity.Classroom;
+import com.example.server.domain.classroom.service.ClassroomService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

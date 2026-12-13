@@ -1,6 +1,6 @@
-package com.example.server.domain.student;
+package com.example.server.domain.student.entity;
 
-import com.example.server.domain.user.User;
+import com.example.server.domain.user.entity.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

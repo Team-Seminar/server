@@ -1,11 +1,13 @@
-package com.example.server.domain.student;
+package com.example.server.domain.student.service;
 
+import com.example.server.domain.student.entity.Student;
 import com.example.server.domain.student.presentation.dto.StudentJoinDTO;
+import com.example.server.domain.student.repository.StudentRepository;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
-import com.example.server.domain.user.UserRepository;
-import com.example.server.domain.user.UserRole;
-import com.example.server.domain.user.UserService;
+import com.example.server.domain.user.repository.UserRepository;
+import com.example.server.domain.user.entity.UserRole;
+import com.example.server.domain.user.service.UserService;
 import com.example.server.domain.user.presentation.dto.UserJoinDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

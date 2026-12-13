@@ -1,14 +1,14 @@
 package com.example.server.domain.reservation.presentation;
 
-import com.example.server.domain.reservation.facade.ReservationFacade;
+import com.example.server.domain.reservation.service.ReservationFacade;
 import com.example.server.domain.reservation.presentation.dto.ReadReservationDTO;
-import com.example.server.domain.reservation.facade.dto.BookingDTO;
+import com.example.server.domain.reservation.presentation.dto.BookingDTO;
 import com.example.server.domain.reservation.presentation.dto.ReservationUseDTO;
 import com.example.server.global.common.dto.ResponseDTO;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
-import com.example.server.domain.reservation.ReservationService;
-import com.example.server.domain.reservation.ReservationStatus;
+import com.example.server.domain.reservation.service.ReservationService;
+import com.example.server.domain.reservation.entity.ReservationStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;

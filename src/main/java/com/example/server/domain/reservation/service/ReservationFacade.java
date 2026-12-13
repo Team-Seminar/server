@@ -1,12 +1,10 @@
-package com.example.server.domain.reservation.facade;
+package com.example.server.domain.reservation.service;
 
-import com.example.server.domain.reservation.ReservationService;
 import com.example.server.domain.reservation.presentation.dto.ReservationCreateDTO;
-import com.example.server.domain.reservation.facade.dto.BookingDTO;
-import com.example.server.domain.reservationSlot.ReservationSlotService;
-import com.example.server.domain.reservationSlot.presentation.dto.CreateSlotDTO;
-import com.example.server.domain.student.Student;
-import com.example.server.domain.student.StudentService;
+import com.example.server.domain.reservation.presentation.dto.BookingDTO;
+import com.example.server.domain.reservation.presentation.dto.CreateSlotDTO;
+import com.example.server.domain.student.entity.Student;
+import com.example.server.domain.student.service.StudentService;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
 import com.example.server.global.security.JWT.TokenManager;

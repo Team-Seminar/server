@@ -1,5 +1,7 @@
-package com.example.server.domain.classroom;
+package com.example.server.domain.classroom.service;
 
+import com.example.server.domain.classroom.entity.Classroom;
+import com.example.server.domain.classroom.repository.ClassroomRepository;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;

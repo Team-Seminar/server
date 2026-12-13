@@ -2,7 +2,7 @@ package com.example.server.domain.student.presentation;
 
 import com.example.server.domain.student.presentation.dto.StudentJoinDTO;
 import com.example.server.global.common.dto.ResponseDTO;
-import com.example.server.domain.student.StudentService;
+import com.example.server.domain.student.service.StudentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

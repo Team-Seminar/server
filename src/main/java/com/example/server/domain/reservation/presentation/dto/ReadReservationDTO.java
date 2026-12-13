@@ -1,7 +1,7 @@
 package com.example.server.domain.reservation.presentation.dto;
 
-import com.example.server.domain.reservation.Reservation;
-import com.example.server.domain.reservation.ReservationStatus;
+import com.example.server.domain.reservation.entity.Reservation;
+import com.example.server.domain.reservation.entity.ReservationStatus;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
