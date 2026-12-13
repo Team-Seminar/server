@@ -30,7 +30,6 @@ public class ReservationService {
     private final ClassroomRepository classroomRepository;
     private final ReservationSlotRepository slotRepository;
     private final TokenManager tokenManager;
-    private final UserRepository userRepository;
 
     private final Clock clock;
 
