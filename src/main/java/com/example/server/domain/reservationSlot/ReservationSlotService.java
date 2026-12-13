@@ -30,7 +30,7 @@ public class ReservationSlotService {
 
         Reservation reservation = reservationRepository.findById(dto.reservationId())
                 .orElseThrow(()->new CustomException(ErrorCode.RESERVATION_NOT_FOUND));
-        Student student = studentRepository.findBySchoolNumber(dto.schoolNumber())
+        Student student = studentRepository.findByUser_LoginId(dto.studentLoginId())
                 .orElseThrow(()->new CustomException(ErrorCode.USER_NOT_FOUND));
 
         // REFUSE reservations continue to occupy slots until deleted, matching the unique key.

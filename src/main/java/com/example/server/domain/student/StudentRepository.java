@@ -12,8 +12,5 @@ public interface StudentRepository extends JpaRepository<Student, String> {
     //유저 로그인 아이디 기반 조회
     Optional<Student> findByUser_LoginId(String userLoginId);
 
-    //학번 기반 조회
-    Optional<Student> findBySchoolNumber(String schoolNumber);
-
     Optional<Student> findByUser_Id(String userId);
 }
