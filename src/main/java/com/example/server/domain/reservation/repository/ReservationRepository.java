@@ -2,12 +2,17 @@ package com.example.server.domain.reservation.repository;
 
 import com.example.server.domain.classroom.entity.Classroom;
 import com.example.server.domain.reservation.entity.Reservation;
+import com.example.server.domain.student.entity.Student;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
+
+    List<Reservation> findAllByClassroom_IdAndStudent_User_Id(Long classroomId, String studentUserId);
+
+    List<Reservation> findAllByStudent_User_Id(String studentUserId);
 
     List<Reservation> findAllByClassroom_Id(Long classroomId);
 

@@ -46,13 +46,19 @@ public class ReservationController {
     //읽기
     //상세
     @GetMapping("/{id}")
-    public ResponseDTO<ReadReservationDTO> RequestGet(@PathVariable Long id){
-        return ResponseDTO.<ReadReservationDTO>success(reservationService.reservationGet(id));
+    public ResponseDTO<ReadReservationDTO> RequestGet(
+            @RequestHeader("Authorization") String token,
+            @PathVariable Long id
+    ){
+        return ResponseDTO.<ReadReservationDTO>success(reservationService.reservationGet(token,id));
     }
 
     //전체
     @GetMapping()
-    public ResponseDTO<List<ReadReservationDTO>> RequestGetAll(@RequestParam(required = false) Long classroomId){
+    public ResponseDTO<List<ReadReservationDTO>> RequestGetAll(
+            @RequestHeader("Authorization") String token,
+            @RequestParam(required = false) Long classroomId
+    ){
         return ResponseDTO.<List<ReadReservationDTO>>success(reservationService.reservationGetAll(classroomId));
     }
 

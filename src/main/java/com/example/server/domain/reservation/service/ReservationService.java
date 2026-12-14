@@ -8,6 +8,8 @@ import com.example.server.domain.reservation.presentation.dto.ReservationUseDTO;
 import com.example.server.domain.classroom.entity.Classroom;
 import com.example.server.domain.classroom.repository.ClassroomRepository;
 import com.example.server.domain.reservation.repository.ReservationSlotRepository;
+import com.example.server.domain.user.entity.UserRole;
+import com.example.server.domain.user.repository.UserRepository;
 import com.example.server.global.error.exception.CustomException;
 import com.example.server.global.error.exception.ErrorCode;
 import com.example.server.domain.reservation.repository.ReservationRepository;
@@ -30,6 +32,7 @@ public class ReservationService {
     final private ReservationRepository reservationRepository;
     private final ClassroomRepository classroomRepository;
     private final ReservationSlotRepository slotRepository;
+    private final UserRepository userRepository;
     private final TokenManager tokenManager;
 
     private final Clock clock;
@@ -66,21 +69,46 @@ public class ReservationService {
 
     //읽기
     //상세 조회
-    public ReadReservationDTO reservationGet(Long reservationId){
+    public ReadReservationDTO reservationGet(String token, Long reservationId){
         Reservation reservation = reservationRepository.findById(reservationId)
                 .orElseThrow(()->new CustomException(ErrorCode.RESERVATION_NOT_FOUND));
+
+        //본인 예약이 맞는지 검증
+        String userId = tokenManager.getSubject(token);
+        UserRole role = userRepository.findById(userId)
+                .orElseThrow(()->new CustomException(ErrorCode.USER_NOT_FOUND))
+                .getRole();
+
+        String studentId = reservation.getStudent().getUser().getId();
+        if (
+                !studentId.equals(userId) &&
+                !role.equals(UserRole.TEACHER)
+        ){
+            throw new CustomException(ErrorCode.IS_NOT_YOUR_RESERVATION);
+        }
+
         return ReadReservationDTO.EntityToDTO(reservation, slotRepository.findPeriodsByReservation_Id(reservationId));
     }
 
     //전체조회
-    public List<ReadReservationDTO> reservationGetAll(Long classroomId){
+    public List<ReadReservationDTO> reservationGetAll(String token, Long classroomId){
 
         List<Reservation> reservations;
+        String userId = tokenManager.getSubject(token);
+        UserRole role = userRepository.findById(userId)
+                .orElseThrow(()->new CustomException(ErrorCode.USER_NOT_FOUND))
+                .getRole();
 
-        if (classroomId==null){ //쿼리스트링이 빈 경우
-            reservations = reservationRepository.findAll();
-        }else { //쿼리스트링이 있는 경우
-            reservations = reservationRepository.findAllByClassroom_Id(classroomId);
+        if (role.equals(UserRole.TEACHER)){ //선생님 권한일 경우
+            if (classroomId==null) {
+                reservations = reservationRepository.findAll();
+            } else{
+                reservations = reservationRepository.findAllByClassroom_Id(classroomId);
+            }
+        } else if (classroomId==null){ //쿼리스트링이 빈 경우
+            reservations = reservationRepository.findAllByStudent_User_Id(userId);
+        } else { //쿼리스트링이 있는 경우
+            reservations = reservationRepository.findAllByClassroom_IdAndStudent_User_Id(classroomId, userId);
         }
 
         return reservations.stream()
