@@ -74,7 +74,7 @@ public class ReservationService {
 
     //전체조회
     public List<ReadReservationDTO> reservationGetAll(Long classroomId){
-        if (classroomId==null||classroomId<0){
+        if (classroomId==null){
             return reservationRepository.findAll().stream()
                     .map(reservation -> ReadReservationDTO.EntityToDTO(
                             reservation,
