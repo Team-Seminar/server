@@ -15,7 +15,8 @@ public record ReadReservationDTO(
         String classroomName, //교실 이름
         ReservationStatus status, // 예약 상태
         LocalDateTime createAt, //생성 날짜
-        List<Integer> periods //예약 시간대
+        List<Integer> periods, //예약 시간대
+        String password // 예약 비밀번호
 ) {
     //엔티티에서 dto로 변환하는 과정이 길므로 메서드로 작성
     public static ReadReservationDTO EntityToDTO(Reservation reservation, List<Integer> periods){
@@ -26,6 +27,7 @@ public record ReadReservationDTO(
                 .status(reservation.getStatus())
                 .createAt(reservation.getCreateAt())
                 .periods(periods)
+                .password(reservation.getPassword())
                 .build();
     }
 }
