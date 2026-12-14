@@ -74,20 +74,21 @@ public class ReservationService {
 
     //전체조회
     public List<ReadReservationDTO> reservationGetAll(Long classroomId){
-        if (classroomId==null){
-            return reservationRepository.findAll().stream()
-                    .map(reservation -> ReadReservationDTO.EntityToDTO(
-                            reservation,
-                            slotRepository.findPeriodsByReservation_Id(reservation.getId())
-                    ))
-                    .toList();
+
+        List<Reservation> reservations;
+
+        if (classroomId==null){ //쿼리스트링이 빈 경우
+            reservations = reservationRepository.findAll();
+        }else { //쿼리스트링이 있는 경우
+            reservations = reservationRepository.findAllByClassroom_Id(classroomId);
         }
-        return reservationRepository.findAllByClassroom_Id(classroomId).stream()
-                    .map(reservation -> ReadReservationDTO.EntityToDTO(
-                            reservation,
-                            slotRepository.findPeriodsByReservation_Id(reservation.getId())
-                    ))
-                    .toList();
+
+        return reservations.stream()
+                .map(reservation -> ReadReservationDTO.EntityToDTO(
+                        reservation,
+                        slotRepository.findPeriodsByReservation_Id(reservation.getId())
+                ))
+                .toList();
     }
 
     //생성
