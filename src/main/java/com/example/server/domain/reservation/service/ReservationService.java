@@ -109,7 +109,7 @@ public class ReservationService {
                                 .orElseThrow(()->new CustomException(ErrorCode.CLASS_NOT_FOUND))
                 )
                 .password(randomCode)
-                .user(dto.student().getUser())
+                .student(dto.student())
                 .build();
         //저장 및 랜덤으로 생성한 비밀번호과 예약id 반환
         reservationRepository.save(reservation);
@@ -124,7 +124,7 @@ public class ReservationService {
     public void reservationDelete(Long id, String token){
         Reservation reservation = reservationRepository.findById(id)
                 .orElseThrow(()-> new CustomException(ErrorCode.RESERVATION_NOT_FOUND));
-        String userId = reservation.getUser().getId();
+        String userId = reservation.getStudent().getUser().getId();
         if (userId.equals(tokenManager.getSubject(token))){
             throw new CustomException(ErrorCode.IS_NOT_YOUR_RESERVATION);
         }
@@ -138,7 +138,7 @@ public class ReservationService {
                 .findById(id)
                 .orElseThrow(()->new CustomException(ErrorCode.RESERVATION_NOT_FOUND));
         List<Integer> periods = slotRepository.findPeriodsByReservation_Id(reservation.getId());
-        List<Integer> usePeriods = slotRepository.findPeriodsByStudent_Id(reservation.getUser().getId());
+        List<Integer> usePeriods = slotRepository.findPeriodsByStudent_Id(reservation.getStudent().getUser().getId());
 
         for (Integer period:periods){
             if (usePeriods.contains(period)){
