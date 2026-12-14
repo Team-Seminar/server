@@ -1,7 +1,7 @@
 package com.example.server.domain.reservation.entity;
 
 import com.example.server.domain.classroom.entity.Classroom;
-import com.example.server.domain.user.entity.User;
+import com.example.server.domain.student.entity.Student;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
@@ -26,7 +26,7 @@ public class Reservation {
     //예약자
     @ManyToOne
     @OnDelete(action = OnDeleteAction.CASCADE)
-    private User user;
+    private Student student;
 
     //이유
     @Column(nullable = false)
