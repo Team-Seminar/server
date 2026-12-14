@@ -26,6 +26,7 @@ public class Reservation {
     //예약자
     @ManyToOne
     @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "student_id")
     private Student student;
 
     //이유
