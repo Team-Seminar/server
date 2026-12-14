@@ -59,7 +59,7 @@ public class ReservationController {
             @RequestHeader("Authorization") String token,
             @RequestParam(required = false) Long classroomId
     ){
-        return ResponseDTO.<List<ReadReservationDTO>>success(reservationService.reservationGetAll(classroomId));
+        return ResponseDTO.<List<ReadReservationDTO>>success(reservationService.reservationGetAll(token, classroomId));
     }
 
     //수정
