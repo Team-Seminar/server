@@ -125,7 +125,7 @@ public class ReservationService {
         Reservation reservation = reservationRepository.findById(id)
                 .orElseThrow(()-> new CustomException(ErrorCode.RESERVATION_NOT_FOUND));
         String userId = reservation.getStudent().getUser().getId();
-        if (userId.equals(tokenManager.getSubject(token))){
+        if (!userId.equals(tokenManager.getSubject(token))){
             throw new CustomException(ErrorCode.IS_NOT_YOUR_RESERVATION);
         }
         reservationRepository.deleteById(id);
