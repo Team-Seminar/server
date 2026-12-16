@@ -33,7 +33,7 @@ public class ReservationController {
     ){
         LocalTime nowTime=LocalTime.now(java.time.ZoneId.of("Asia/Seoul"));
         if (
-                nowTime.isBefore(LocalTime.of(12,0)) &&
+                nowTime.isBefore(LocalTime.of(6,0)) &&
                 nowTime.isAfter(LocalTime.of(19,30))
         ){
             throw new CustomException(ErrorCode.IS_TIME_NOT);
