@@ -195,7 +195,7 @@ public class ReservationService {
         }
 
         if (
-                slotRepository.findPeriodsByReservation_Id(reservation.getId())
+                !slotRepository.findPeriodsByReservation_Id(reservation.getId())
                         .contains(getSlotByLocaltime())
         ){
             throw new CustomException(ErrorCode.RESERVATION_NOT_TIME);
